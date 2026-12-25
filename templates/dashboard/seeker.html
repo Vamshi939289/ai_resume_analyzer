@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Job Seeker Dashboard</h3>
+<div class="row g-3 mt-1">
+  <div class="col-md-4"><div class="card p-3"><h5>Analyze Resume</h5><p class="text-muted small">Upload a PDF and get skills, score and suggestions.</p>
+    <a class="btn btn-primary btn-sm" href="{% url 'resumes:upload' %}">Upload resume</a></div></div>
+  <div class="col-md-4"><div class="card p-3"><h5>Analysis History</h5><p class="text-muted small">Review your previous analyses.</p>
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'resumes:history' %}">View history</a></div></div>
+  <div class="col-md-4"><div class="card p-3"><h5>Recommended Jobs</h5><p class="text-muted small">Jobs ranked by match with your resume.</p>
+    <a class="btn btn-success btn-sm" href="{% url 'recommendations:list' %}">See matches</a></div></div>
+  <div class="col-md-4"><div class="card p-3"><h5>Browse &amp; Search Jobs</h5><p class="text-muted small">Filter by title, location, skills, salary.</p>
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'jobs:list' %}">Browse jobs</a></div></div>
+  <div class="col-md-4"><div class="card p-3"><h5>Saved Jobs</h5><p class="text-muted small">Your favourites.</p>
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'jobs:saved' %}">View saved</a></div></div>
+  <div class="col-md-4"><div class="card p-3"><h5>My Applications</h5><p class="text-muted small">Track your application status.</p>
+    <a class="btn btn-outline-success btn-sm" href="{% url 'jobs:applications' %}">View applications</a></div></div>
+</div>
+{% endblock %}

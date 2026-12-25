@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static socialaccount %}
+{% block body_class %}login-body{% endblock %}
+{% block header %}{% endblock %}
+{% block main_class %}login-page{% endblock %}
+{% block content %}
+<div class="login-experience">
+  <section class="login-hero">
+    <div class="login-hero-heading">
+      <h1><span>AI</span> Resume Analyzer<br><strong>&amp; Job Recommendation System</strong></h1>
+      <p>Upload <i>•</i> Analyze <i>•</i> Get Matched <i>•</i> Find Your Dream Job</p>
+    </div>
+    <img class="login-hero-art" src="{% static 'images/login-resume-hero.svg' %}" alt="Resume analysis, match score, recommended jobs, and AI skills">
+    <div class="login-hero-benefits">
+      <div><span aria-hidden="true">✦</span><strong>Smart Analysis</strong></div>
+      <div><span aria-hidden="true">◎</span><strong>Personalized Recommendations</strong></div>
+      <div><span aria-hidden="true">↗</span><strong>Boost Your Career</strong></div>
+    </div>
+  </section>
+  <section class="login-side">
+    <div class="login-card">
+      <div class="login-app-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M17 8h21l13 13v35H17z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4"/><path d="M37 9v14h14M24 33h14M24 41h10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"/><circle cx="43" cy="42" r="10" fill="#fff" stroke="currentColor" stroke-width="4"/><path d="m50 49 7 7" stroke="currentColor" stroke-linecap="round" stroke-width="4"/></svg>
+      </div>
+      <p class="login-card-intro">Login to continue your journey</p>
+      <form method="post" class="login-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label class="sr-only" for="login-username">Email Address</label>
+        <div class="login-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.6 2.8-5.5 7-5.5s6.5 1.9 7 5.5"/></svg>
+          <input id="login-username" name="username" type="text" value="{{ form.username.value|default_if_none:'' }}" required autocomplete="username" placeholder="Email Address">
+        </div>
+        <label class="sr-only" for="login-password">Password</label>
+        <div class="login-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Password">
+          <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </button>
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="login-submit" type="submit">Login</button>
+      </form>
+      <div class="login-divider"><span>OR</span></div>
+      <div class="social-login-options">
+        {% if google_oauth_enabled %}
+        <form method="post" action="{% provider_login_url 'google' process='login' %}">
+          {% csrf_token %}<button class="social-login-button" type="submit"><span class="google-g">G</span>Continue with Google</button>
+        </form>
+        {% else %}
+        <button class="social-login-button" type="button" disabled title="Configure Google OAuth credentials to enable"><span class="google-g">G</span>Continue with Google</button>
+        {% endif %}
+        {% if github_oauth_enabled %}
+        <form method="post" action="{% provider_login_url 'github' process='login' %}">
+          {% csrf_token %}<button class="social-login-button" type="submit"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.15a10.64 10.64 0 0 1 5.57 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.67.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.6 5.23-5.09 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>Continue with GitHub</button>
+        </form>
+        {% else %}
+        <button class="social-login-button" type="button" disabled title="Configure GitHub OAuth credentials to enable"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.15a10.64 10.64 0 0 1 5.57 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.67.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.6 5.23-5.09 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>Continue with GitHub</button>
+        {% endif %}
+      </div>
+      <p class="login-register">Don't have an account? <a href="{% url 'accounts:register' %}">Register here</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const passwordInput = document.getElementById("login-password");
+  const passwordToggle = document.querySelector(".password-toggle");
+  passwordToggle.addEventListener("click", function () {
+    const showPassword = passwordInput.type === "password";
+    passwordInput.type = showPassword ? "text" : "password";
+    passwordToggle.setAttribute("aria-pressed", String(showPassword));
+    passwordToggle.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+  });
+</script>
+{% endblock %}

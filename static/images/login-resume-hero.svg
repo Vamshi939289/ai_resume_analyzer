@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="180" y1="110" x2="630" y2="510" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#dce8ff"/>
+    </linearGradient>
+    <linearGradient id="job-card" x1="545" y1="80" x2="890" y2="335" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#e8f2ff"/>
+    </linearGradient>
+    <linearGradient id="dial" x1="365" y1="325" x2="535" y2="490" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#bfe7ff"/>
+    </linearGradient>
+    <filter id="shadow" x="30" y="20" width="920" height="590" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feGaussianBlur in="BackgroundImageFix" stdDeviation="14"/>
+      <feComposite in2="SourceAlpha" operator="in" result="blur"/>
+      <feColorMatrix in="blur" values="0 0 0 0 0.02 0 0 0 0 0.08 0 0 0 0 0.24 0 0 0 .4 0"/>
+      <feBlend in2="BackgroundImageFix" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow" result="shape"/>
+    </filter>
+  </defs>
+  <g opacity=".35" stroke="#78b8ff">
+    <path d="M56 126h34m-17-17v34M835 444h36m-18-18v36M690 48h24m-12-12v24"/>
+    <circle cx="105" cy="370" r="44"/><circle cx="105" cy="370" r="28"/>
+    <circle cx="882" cy="97" r="28"/><circle cx="882" cy="97" r="12"/>
+  </g>
+  <path d="M72 552h824" stroke="#9ac6ff" stroke-opacity=".35" stroke-width="2"/>
+  <g filter="url(#shadow)">
+    <rect x="114" y="98" width="490" height="382" rx="24" fill="url(#paper)"/>
+    <circle cx="191" cy="177" r="43" fill="#b9d5ff"/>
+    <path d="M169 202c5-18 17-28 33-28s28 10 33 28" fill="#1e55b3"/>
+    <circle cx="202" cy="160" r="17" fill="#183d7e"/>
+    <path d="M185 157c1-15 9-23 21-23 10 0 17 6 19 17-12 5-27 7-40 6Z" fill="#102c62"/>
+    <rect x="255" y="144" width="203" height="24" rx="12" fill="#0b3d9b"/>
+    <rect x="255" y="181" width="220" height="12" rx="6" fill="#83aef3"/>
+    <rect x="255" y="202" width="169" height="10" rx="5" fill="#aec8f3"/>
+    <text x="159" y="253" fill="#12418e" font-family="Arial, sans-serif" font-size="21" font-weight="700">RESUME PROFILE</text>
+    <rect x="153" y="274" width="20" height="20" rx="6" fill="#2367e8"/>
+    <path d="m158 284 5 5 9-11" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <text x="185" y="290" fill="#18376d" font-family="Arial, sans-serif" font-size="17" font-weight="600">Skills detected</text>
+    <rect x="153" y="312" width="20" height="20" rx="6" fill="#2367e8"/>
+    <path d="m158 322 5 5 9-11" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <text x="185" y="328" fill="#18376d" font-family="Arial, sans-serif" font-size="17" font-weight="600">Experience</text>
+    <rect x="153" y="350" width="20" height="20" rx="6" fill="#2367e8"/>
+    <path d="m158 360 5 5 9-11" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <text x="185" y="366" fill="#18376d" font-family="Arial, sans-serif" font-size="17" font-weight="600">Education</text>
+    <rect x="153" y="388" width="20" height="20" rx="6" fill="#2367e8"/>
+    <path d="m158 398 5 5 9-11" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <text x="185" y="404" fill="#18376d" font-family="Arial, sans-serif" font-size="17" font-weight="600">Match score</text>
+    <rect x="153" y="438" width="170" height="8" rx="4" fill="#9bb9eb"/>
+  </g>
+  <g transform="rotate(-5 454 405)" filter="url(#shadow)">
+    <circle cx="454" cy="405" r="92" fill="#1250cc"/>
+    <circle cx="454" cy="405" r="78" fill="url(#dial)" stroke="#fff" stroke-width="5"/>
+    <circle cx="454" cy="405" r="57" stroke="#31c88c" stroke-linecap="round" stroke-width="13" stroke-dasharray="294 64" transform="rotate(-90 454 405)"/>
+    <circle cx="454" cy="405" r="42" fill="#eff8ff"/>
+    <text x="454" y="411" fill="#10367c" font-family="Arial, sans-serif" font-size="36" font-weight="800" text-anchor="middle">92%</text>
+    <text x="454" y="435" fill="#31568f" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">MATCH</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="566" y="82" width="345" height="268" rx="22" fill="url(#job-card)"/>
+    <rect x="589" y="104" width="44" height="42" rx="11" fill="#dceaff"/>
+    <path d="M600 116h22v18h-22zM607 112h8v4h-8z" fill="#2367df"/>
+    <text x="646" y="130" fill="#15459e" font-family="Arial, sans-serif" font-size="20" font-weight="700">Recommended Jobs</text>
+    <rect x="588" y="164" width="301" height="48" rx="13" fill="#edf4ff"/>
+    <circle cx="614" cy="188" r="14" fill="#b7d2ff"/>
+    <path d="M608 192c2-7 11-7 13 0m-10-9a4 4 0 1 0 8 0 4 4 0 0 0-8 0" stroke="#2768dc" stroke-linecap="round" stroke-width="2"/>
+    <text x="640" y="184" fill="#163a7d" font-family="Arial, sans-serif" font-size="14" font-weight="700">Software Developer</text>
+    <text x="640" y="201" fill="#5a719b" font-family="Arial, sans-serif" font-size="12">Technology · 92% match</text>
+    <path d="m866 184 7 6-7 6" stroke="#2671ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <rect x="588" y="222" width="301" height="48" rx="13" fill="#edf4ff"/>
+    <circle cx="614" cy="246" r="14" fill="#b7d2ff"/>
+    <path d="M608 250c2-7 11-7 13 0m-10-9a4 4 0 1 0 8 0 4 4 0 0 0-8 0" stroke="#2768dc" stroke-linecap="round" stroke-width="2"/>
+    <text x="640" y="242" fill="#163a7d" font-family="Arial, sans-serif" font-size="14" font-weight="700">Full Stack Developer</text>
+    <text x="640" y="259" fill="#5a719b" font-family="Arial, sans-serif" font-size="12">Innovate Labs · 88% match</text>
+    <path d="m866 242 7 6-7 6" stroke="#2671ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <rect x="588" y="280" width="301" height="48" rx="13" fill="#edf4ff"/>
+    <circle cx="614" cy="304" r="14" fill="#b7d2ff"/>
+    <path d="M608 308c2-7 11-7 13 0m-10-9a4 4 0 1 0 8 0 4 4 0 0 0-8 0" stroke="#2768dc" stroke-linecap="round" stroke-width="2"/>
+    <text x="640" y="300" fill="#163a7d" font-family="Arial, sans-serif" font-size="14" font-weight="700">Python Developer</text>
+    <text x="640" y="317" fill="#5a719b" font-family="Arial, sans-serif" font-size="12">DreamTech · 84% match</text>
+    <path d="m866 300 7 6-7 6" stroke="#2671ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  </g>
+  <g>
+    <rect x="650" y="397" width="122" height="104" rx="23" fill="#063987" stroke="#24c6f4" stroke-width="3"/>
+    <rect x="676" y="420" width="70" height="58" rx="12" fill="#0b65db"/>
+    <text x="711" y="458" fill="#8deeff" font-family="Arial, sans-serif" font-size="31" font-weight="800" text-anchor="middle">AI</text>
+    <path d="M711 386v11m-35 104v12m70-12v12m-108-55h12m107 0h12m-93-82v10m49-10v10" stroke="#42d4ff" stroke-linecap="round" stroke-width="4"/>
+  </g>
+  <g opacity=".95">
+    <path d="M35 496c-14-36-17-70-7-100 31 16 48 44 50 80-7-29-2-55 16-78 20 33 20 67 1 101H35Z" fill="#31d88d"/>
+    <path d="M41 526c-2-35-9-66-22-93m46 89c1-32 10-57 29-78" stroke="#a9ffd6" stroke-linecap="round" stroke-width="3"/>
+    <path d="M22 523h81l-8 25H30z" fill="#1391df"/>
+    <path d="M16 548h94l-9 22H25z" fill="#0c68cb"/>
+  </g>
+</svg>

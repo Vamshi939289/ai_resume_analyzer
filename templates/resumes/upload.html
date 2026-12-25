@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h3>Upload Resume</h3>
+<div class="card p-4 mt-3">
+  <form id="upload-form" method="post" enctype="multipart/form-data">{% csrf_token %}
+    <div id="dropzone" class="border border-2 border-primary rounded-3 p-5 text-center" style="border-style:dashed!important;cursor:pointer">
+      <p class="mb-1 fs-5">Drag &amp; drop your PDF here, or click to browse</p>
+      <p class="text-muted small mb-0">PDF only, max 5 MB. Text-based PDFs (not scans).</p>
+      <p id="filename" class="fw-semibold mt-2 mb-0"></p>
+      <input type="file" id="file-input" name="file" accept="application/pdf,.pdf" hidden>
+    </div>
+    <div class="progress mt-3 d-none" id="progress-wrap"><div id="progress" class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%"></div></div>
+    <p id="status" class="small mt-2 mb-0"></p>
+    <button id="submit-btn" class="btn btn-primary mt-3" disabled>Analyze Resume</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/upload.js' %}"></script>{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h3>{{ job.title }}</h3>
+  <p class="text-muted">{{ job.company.name }} · {{ job.location }} · {{ job.get_employment_type_display }} · {{ job.get_experience_level_display }}
+    {% if job.salary_min is not None or job.salary_max is not None %}· {{ job.salary_min|default_if_none:"?"|floatformat:1 }}–{{ job.salary_max|default_if_none:"?"|floatformat:1 }} LPA{% endif %}</p>
+  <section class="company-summary p-3 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+      <div><h5 class="mb-1">About {{ job.company.name }}</h5>
+        {% if job.company.industry %}<span class="badge bg-primary-subtle text-primary-emphasis">{{ job.company.industry }}</span>{% endif %}
+        {% if job.company.location %}<span class="small text-muted ms-1">{{ job.company.location }}</span>{% endif %}
+      </div>
+      {% if job.company.website %}<a href="{{ job.company.website }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">Company website</a>{% endif %}
+    </div>
+    {% if job.company.description %}<p class="mb-0 mt-2" style="white-space:pre-line">{{ job.company.description }}</p>{% endif %}
+  </section>
+  {% if match %}<div class="alert alert-light border"><strong>{{ match.score|floatformat:0 }}% match</strong> (estimate, not a guarantee)<br>
+    {% for s in match.matching %}<span class="badge bg-success me-1">✓ {{ s }}</span>{% endfor %}
+    {% for s in match.missing %}<span class="badge bg-danger me-1">✗ {{ s }}</span>{% endfor %}</div>{% endif %}
+  <h6>Required skills</h6><p>{% for s in job.skills.all %}<span class="badge bg-primary me-1">{{ s.name }}</span>{% empty %}<span class="text-muted">Not specified</span>{% endfor %}</p>
+  <h6>Description</h6><p style="white-space:pre-line">{{ job.description }}</p>
+  {% if user.is_seeker %}
+  {% if application %}
+    <div class="alert alert-success">Applied · Status: <strong>{{ application.get_status_display }}</strong> · Match: {{ application.match_score|floatformat:0 }}%</div>
+  {% elif application_form %}
+    <form method="post" action="{% url 'jobs:apply' job.pk %}" class="mt-3" enctype="multipart/form-data">
+      {% csrf_token %}
+      <h5>Resume</h5>
+      <div class="mb-3">
+        <label class="form-label" for="{{ application_form.resume.id_for_label }}">{{ application_form.resume.label }}</label>
+        {{ application_form.resume }}
+        {% if application_form.resume.help_text %}<div class="form-text">{{ application_form.resume.help_text }}</div>{% endif %}
+        {% for error in application_form.resume.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="{{ application_form.resume_file.id_for_label }}">{{ application_form.resume_file.label }}</label>
+        {{ application_form.resume_file }}
+        {% if application_form.resume_file.help_text %}<div class="form-text">{{ application_form.resume_file.help_text }}</div>{% endif %}
+        {% for error in application_form.resume_file.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="{{ application_form.cover_letter.id_for_label }}">{{ application_form.cover_letter.label }}</label>
+        {{ application_form.cover_letter }}
+        {% for error in application_form.cover_letter.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      </div>
+      <button class="btn btn-success">Apply now</button>
+    </form>
+  {% endif %}
+  <form method="post" action="{% url 'jobs:save' job.pk %}">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn btn-outline-primary">{% if saved %}★ Saved{% else %}☆ Save job{% endif %}</button></form>{% endif %}
+</div>
+{% endblock %}

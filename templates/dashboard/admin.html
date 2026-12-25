@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Administrator Dashboard</h3>
+<div class="row g-3 mt-1">
+  <div class="col-md-4"><div class="card p-3 stat-card"><span class="text-muted">Total Users</span><h2>{{ total_users }}</h2></div></div>
+  <div class="col-md-4"><div class="card p-3 stat-card"><span class="text-muted">Job Seekers</span><h2>{{ seekers }}</h2></div></div>
+  <div class="col-md-4"><div class="card p-3 stat-card"><span class="text-muted">Recruiters</span><h2>{{ recruiters }}</h2></div></div>
+  <div class="col-md-4"><div class="card p-3 stat-card"><span class="text-muted">Job Postings</span><h2>{{ jobs }}</h2></div></div>
+  <div class="col-md-4"><div class="card p-3 stat-card"><span class="text-muted">Applications</span><h2>{{ applications }}</h2></div></div>
+  <div class="col-md-4"><div class="card p-3 stat-card"><span class="text-muted">Resume Analyses</span><h2>{{ analyses }}</h2></div></div>
+</div>
+{% endblock %}

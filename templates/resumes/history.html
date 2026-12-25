@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>Analysis History</h3>
+  <a href="{% url 'resumes:upload' %}" class="btn btn-primary btn-sm">Upload resume</a></div>
+<div class="card"><table class="table mb-0 align-middle">
+  <thead><tr><th>File</th><th>Uploaded</th><th>Score</th><th></th></tr></thead>
+  {% for r in resumes %}<tr>
+    <td>{{ r.file.name|cut:"resumes/" }}</td><td>{{ r.uploaded_at|date:"d M Y H:i" }}</td>
+    <td>{{ r.analysis.score|floatformat:0 }}/100</td>
+    <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'resumes:result' r.pk %}">View</a>
+      <form method="post" action="{% url 'resumes:delete' r.pk %}" class="d-inline" onsubmit="return confirm('Delete this resume?')">{% csrf_token %}
+        <button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+  {% empty %}<tr><td colspan="4" class="text-center text-muted py-4">No resumes analyzed yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

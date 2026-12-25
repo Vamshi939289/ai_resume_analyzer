@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ title }}</h3>
+{% if resume %}<p class="text-muted small">Match scores are estimates based on your latest analyzed resume. They are not a guarantee of suitability.</p>
+{% elif not no_filters %}<div class="alert alert-info small">Upload a resume to see match percentages. <a href="{% url 'resumes:upload' %}">Upload now</a></div>{% endif %}
+{% if not no_filters %}
+<form method="get" class="card p-3 mb-3"><div class="row g-2">
+  <div class="col-md-3"><input name="q" value="{{ p.q }}" class="form-control" placeholder="Title / keyword / company"></div>
+  <div class="col-md-2"><input name="location" value="{{ p.location }}" class="form-control" placeholder="Location"></div>
+  <div class="col-md-2"><input name="skill" value="{{ p.skill }}" class="form-control" placeholder="Skill"></div>
+  <div class="col-md-2"><select name="level" class="form-select"><option value="">Any level</option>
+    {% for v, l in levels %}<option value="{{ v }}" {% if p.level == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><select name="type" class="form-select"><option value="">Any type</option>
+    {% for v, l in types %}<option value="{{ v }}" {% if p.type == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><input name="salary_min" value="{{ p.salary_min }}" type="number" min="0" step="0.01" class="form-control" placeholder="Min salary (LPA)"></div>
+  <div class="col-md-2"><input name="salary_max" value="{{ p.salary_max }}" type="number" min="0" step="0.01" class="form-control" placeholder="Max salary (LPA)"></div>
+  <div class="col-md-3"><select name="sort" class="form-select"><option value="match">Sort: best match</option>
+    <option value="newest" {% if p.sort == "newest" %}selected{% endif %}>Sort: newest</option></select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div>
+</div></form>{% endif %}
+{% for it in items %}{% include "jobs/_card.html" %}{% empty %}<p class="text-muted">No jobs found.</p>{% endfor %}
+{% endblock %}

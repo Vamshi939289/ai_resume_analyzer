@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Resume Analysis</h3>
+  <a href="{% url 'resumes:upload' %}" class="btn btn-outline-primary btn-sm">Upload another</a>
+</div>
+<div class="alert alert-info small">This score is an <strong>estimate</strong> of resume completeness and keyword coverage. It is not a guarantee of job suitability.</div>
+<div class="row g-3">
+  <div class="col-12"><div class="card p-3">
+    <h6>Recommended Career Domains</h6>
+    <p class="text-muted small mb-3">Domains inferred from the technical skills found in your resume.</p>
+    <div class="row g-2">
+      {% for domain in analysis.recommended_domains %}
+      <div class="col-md-6"><div class="company-summary p-3 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <strong>{{ domain.domain }}</strong><span class="badge bg-primary">{{ domain.match }}% skill match</span>
+        </div>
+        <div class="small">{% for skill in domain.matching %}<span class="badge bg-light text-dark border me-1 mb-1">{{ skill }}</span>{% endfor %}</div>
+      </div></div>
+      {% empty %}<p class="text-muted mb-0">Not enough technical skills were detected to suggest career domains.</p>{% endfor %}
+    </div>
+  </div></div>
+  <div class="col-md-4"><div class="card p-3 text-center"><span class="text-muted">Resume Score</span>
+    <h1 class="display-4 fw-bold">{{ analysis.score|floatformat:0 }}<small class="fs-5">/100</small></h1>
+    <div class="progress"><div class="progress-bar" style="width:{{ analysis.score }}%"></div></div></div></div>
+  <div class="col-md-8"><div class="card p-3 h-100"><h6>Recommended Roles</h6>
+    {% for r in analysis.recommended_roles %}
+      <div class="mb-2"><strong>{{ r.role }}</strong> <span class="badge bg-success">{{ r.match }}% skill match</span>
+        {% if r.missing %}<div class="small text-muted">Missing: {{ r.missing|join:", " }}</div>{% endif %}</div>
+    {% empty %}<p class="text-muted mb-0">Not enough technical skills detected to suggest roles.</p>{% endfor %}</div></div>
+  <div class="col-md-6"><div class="card p-3 h-100"><h6>Technical Skills ({{ tech|length }})</h6>
+    {% for s in tech %}<span class="badge bg-primary me-1 mb-1">{{ s.name }}</span>{% empty %}<span class="text-muted">None detected</span>{% endfor %}</div></div>
+  <div class="col-md-6"><div class="card p-3 h-100"><h6>Soft Skills ({{ soft|length }})</h6>
+    {% for s in soft %}<span class="badge bg-secondary me-1 mb-1">{{ s.name }}</span>{% empty %}<span class="text-muted">None detected</span>{% endfor %}</div></div>
+  <div class="col-md-6"><div class="card p-3 h-100"><h6>Education</h6>
+    <ul class="mb-0">{% for e in analysis.education %}<li>{{ e }}</li>{% empty %}<li class="text-muted">Not detected</li>{% endfor %}</ul></div></div>
+  <div class="col-md-6"><div class="card p-3 h-100"><h6>Experience</h6>
+    <ul class="mb-0">{% for e in analysis.experience %}<li>{{ e }}</li>{% empty %}<li class="text-muted">Not detected</li>{% endfor %}</ul></div></div>
+  <div class="col-12"><div class="card p-3"><h6>Improvement Suggestions</h6>
+    <ul class="mb-0">{% for t in analysis.suggestions %}<li>{{ t }}</li>{% empty %}<li>Looks solid. Nice work!</li>{% endfor %}</ul></div></div>
+  <div class="col-12"><div class="card p-3"><h6>Top Keywords</h6>
+    {% for k in analysis.keywords %}<span class="badge bg-light text-dark border me-1">{{ k }}</span>{% endfor %}</div></div>
+</div>
+{% endblock %}

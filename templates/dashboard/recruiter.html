@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Recruiter Dashboard</h3>
+<div class="row g-3 mt-1">
+  <div class="col-md-4"><div class="card p-3 stat-card"><span class="text-muted">My Job Postings</span><h2>{{ job_count }}</h2></div></div>
+  <div class="col-md-4"><div class="card p-3 stat-card"><span class="text-muted">Applications Received</span><h2>{{ application_count }}</h2></div></div>
+</div>
+<div class="mt-3"><a class="btn btn-primary" href="{% url 'jobs:manage' %}">Manage jobs &amp; applicants</a>
+  <a class="btn btn-outline-primary" href="{% url 'recruiters:company' %}">Company profile</a></div>
+{% endblock %}
